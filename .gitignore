@@ -1,0 +1,6 @@
+*
+!/.gitignore
+!/README.md
+!/catalog.csv
+!/catalog.py
+!/test_catalog.py
