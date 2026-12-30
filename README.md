@@ -8,13 +8,11 @@ I built this collection to help equity analysts test the assumptions behind agri
 
 ## Research in practice
 
-When a company reports higher volumes, I ask what else could explain the increase before raising a demand forecast. These [three worked examples](RESEARCH.md) show how to test an explanation with public data. Each calculation runs in Python without packages or downloads.
+**If beef output rises 15%, how many more cattle went through the plants?**
 
-| Case | What the numbers show | What to check next |
-| --- | --- | --- |
-| [Mission Produce](RESEARCH.md#mission-produce) | Avocado volume rose **50.0%** year over year in fiscal Q4 2026. Mission attributed much of the increase to the Calavo acquisition. | Compare the combined businesses in both periods before estimating organic growth. |
-| [Brazilian beef](RESEARCH.md#brazilian-beef) | Preliminary Q4 2025 output rose **15.0%** year over year. Processors slaughtered **13.1%** more cattle and average carcass weight rose **1.7%**. | Compare slaughter growth in the states where the processor operates with the national figure. |
-| [Smithfield Foods](RESEARCH.md#smithfield-foods) | On nearly identical sales in Q2 2025, Packaged Meats earned a **14.5%** operating margin and Fresh Pork earned **1.7%**. | Compare Fresh Pork margins with the spread between pork and hog prices over the same fiscal quarters. |
+In Brazil, preliminary figures for Q4 2025 showed that beef output rose **15.0%** year over year. Processors slaughtered **13.1%** more cattle, and average carcass weight rose **1.7%**. Using output growth to estimate the change in headcount would overstate it by 1.9 percentage points.
+
+[Reproduce the calculation in Python](RESEARCH.md#brazilian-beef) or [download the IBGE series](#run-a-download) to compare another quarter.
 
 ## Browse by sector
 
@@ -57,7 +55,7 @@ python3 catalog.py brazil corn
 python3 catalog.py --sector livestock "IBGE livestock slaughter"
 ```
 
-Each result includes a research application and a repository link. To reproduce a checked version, follow the `verified_commit` link in [catalog.csv](catalog.csv).
+For entries marked “Catalog,” search the quoted phrase with `python3 catalog.py` to find the project. Each result includes a research application and a repository link. To reproduce a checked version, follow the `verified_commit` link in [catalog.csv](catalog.csv).
 
 ## Verification
 
@@ -71,7 +69,7 @@ Project | Provider | Research application
 --- | --- | ---
 [Argentina · CPC precipitation maps](https://github.com/pedronipalhares/ar-cpc-precipitation-maps-extractor) | www.cpc.ncep.noaa.gov | Compare observed rainfall anomalies with the two forecast weeks over Argentina. Inspect the validity dates on each map before assessing grain supply risk.
 [Argentina · Weather grain weighted](https://github.com/pedronipalhares/ar-weather-grain-weighted-extractor) | power.larc.nasa.gov | Compare weather across Argentina’s grain-producing regions using production weights. Check the timing against sowing and grain filling.
-[Brazil · Agri company climate](https://github.com/pedronipalhares/br-agri-company-climate-extractor) | power.larc.nasa.gov | Compare weather across listed farm portfolios. Changes in planted area and the mix of locations can move the weighted series even in a normal season.
+[Brazil · Agri company climate](https://github.com/pedronipalhares/br-agri-company-climate-extractor) | power.larc.nasa.gov | Compare weather across farm portfolios. Changes in planted area and the mix of locations can move the weighted series even in a normal season.
 [Brazil · INMET precipitation forecast](https://github.com/pedronipalhares/br-inmet-precipitation-forecast-extractor) | apiclima.inmet.gov.br, clima.inmet.gov.br | Review forecast precipitation across Brazil. Check the model run and accumulation period printed on each image.
 [Brazil · NOAA CPC precipitation maps](https://github.com/pedronipalhares/us-cpc-precipitation-maps-extractor) | www.cpc.ncep.noaa.gov | Use NOAA’s observed and forecast rainfall maps for Brazil to assess agricultural exposure. The US designation refers to the publisher.
 [Brazil · ONS power reservoir](https://github.com/pedronipalhares/br-ons-power-reservoir-extractor) | dados.ons.org.br | Track electricity load alongside reservoir conditions. Compare the same subsystem and seasonal window when judging hydrological risk.
@@ -83,7 +81,7 @@ Project | Provider | Research application
 [Global · Monthly Pacific temperature anomalies](https://github.com/pedronipalhares/global-oni-monthly-extractor) | www.cpc.ncep.noaa.gov | Track tropical Pacific temperature anomalies and their rolling averages. Use the monthly and smoothed series for different horizons.
 [Global · ONI BOM forecast](https://github.com/pedronipalhares/global-oni-bom-forecast-extractor) | www.bom.gov.au | Compare projected Pacific warming or cooling across forecast horizons. Preserve the issue date for historical forecast evaluation.
 [Global · Weekly Pacific temperature anomalies](https://github.com/pedronipalhares/global-oni-weekly-extractor) | www.bom.gov.au | Use weekly Pacific temperature readings to monitor the direction of ENSO between monthly releases. Weekly data are more volatile.
-[India · Cane satellite feasibility](https://github.com/pedronipalhares/in-india-cane-satellite-feasibility-extractor) | earth-search.aws.element84.com | Identify which cane regions have sufficient satellite observations for analysis. Coverage checks are a prerequisite for comparing vegetation signals.
+[India · Cane satellite feasibility](https://github.com/pedronipalhares/in-india-cane-satellite-feasibility-extractor) | Earth Search satellite imagery | Identify which cane regions have sufficient satellite observations for analysis. Coverage checks are a prerequisite for comparing vegetation signals.
 [India · Cane satellite features](https://github.com/pedronipalhares/in-india-cane-satellite-features-extractor) | bhuvan-app1.nrsc.gov.in, bhuvan-ras2.nrsc.gov.in | Compare satellite-derived features across cane regions. Review quality flags and observation coverage before interpreting a seasonal anomaly.
 [US · Crop drought](https://github.com/pedronipalhares/us-crop-drought-extractor) | agindrought.unl.edu | Compare the share of agricultural production exposed to drought across weeks. Check the severity class and geographic weighting.
 [US · Mississippi river levels](https://github.com/pedronipalhares/us-mississippi-river-levels-extractor) | api.waterdata.usgs.gov | Compare US river gauges with prior low-water periods to assess potential barge constraints. Thresholds are site-specific.
@@ -103,7 +101,7 @@ Project | Provider | Research application
 
 Project | Provider | Research application
 --- | --- | ---
-[Brazil · Agri company reported](https://github.com/pedronipalhares/br-agri-company-reported-extractor) | apicatalog.mziq.com, ir.adecoagro.com | Reconcile planted area and reported productivity with each issuer’s crop year. Keep acquired acreage separate from organic yield changes.
+[Brazil · Agri company reported](https://github.com/pedronipalhares/br-agri-company-reported-extractor) | Agricultural production reports | Reconcile planted area and reported productivity with each issuer’s crop year. Keep acquired acreage separate from organic yield changes.
 [Brazil · Canola prices](https://github.com/pedronipalhares/br-canola-prices-extractor) | www.agrolink.com.br | Track Brazilian canola values against other oilseeds. Match delivery dates and locations when calculating substitution spreads.
 [Brazil · Conab historical](https://github.com/pedronipalhares/br-conab-historical-extractor) | portaldeinformacoes.conab.gov.br, www.gov.br | Measure long-run changes in crop area, yield and production. Align agricultural seasons across states before summing.
 [Brazil · Conab inputs](https://github.com/pedronipalhares/br-conab-inputs-extractor) | barramento.conab.gov.br, sistemas.conab.gov.br | Compare agricultural input quotations across product specifications and locations. Match package sizes before estimating farm costs.
@@ -113,8 +111,8 @@ Project | Provider | Research application
 [Brazil · IMEA soy seeds prices](https://github.com/pedronipalhares/br-imea-soy-seeds-prices-direct-extractor) | api1.imea.com.br, portal.imea.com.br | Compare soybean seed quotations by variety and geography. Keep the quoted package and technology specification consistent.
 [Global · Feed ingredient prices](https://github.com/pedronipalhares/global-feed-ingredient-prices-extractor) | api.imf.org, estadisticas.bcrp.gob.pe | Compare protein meals, oils and grains as feed inputs. Match currency and physical units before constructing an ingredient basket.
 [Ireland · CSO fertilizer prices](https://github.com/pedronipalhares/ie-fertilizer-prices-cso-extractor) | ws.cso.ie | Compare Irish fertilizer prices in euros per tonne by product and nutrient grade. A change in grade can alter the implied cost per unit of nutrient.
-[US · Nitrogen balance USGS](https://github.com/pedronipalhares/us-nitrogen-balance-usgs-extractor) | d9-wret.s3.us-west-2.amazonaws.com, pubs.usgs.gov | Reconcile nitrogen supply, trade and apparent use. Check whether values represent product mass or contained nitrogen.
-[Yara financial highlights](https://github.com/pedronipalhares/yara-financial-highlights-extractor) | www.yara.com | Compare Yara’s disclosed financial highlights across reporting periods. Reconcile the definition of each measure before calculating growth.
+[US · Nitrogen balance USGS](https://github.com/pedronipalhares/us-nitrogen-balance-usgs-extractor) | USGS data and publications | Reconcile nitrogen supply, trade and apparent use. Check whether values represent product mass or contained nitrogen.
+Fertilizer financials · [Catalog](catalog.csv) "financial highlights" | Financial reports | Compare financial results across reporting periods. Reconcile the definition of each measure before calculating growth.
 
 ## Energy and biofuels
 
@@ -132,7 +130,7 @@ Project | Provider | Research application
 [Brazil · Fuel prices pump](https://github.com/pedronipalhares/br-fuel-prices-pump-extractor) | www.gov.br | Compare the retail cost of ethanol and gasoline over time. The ratio is a starting point for estimating flex-fuel demand.
 [Brazil · Fuel prices pump by state](https://github.com/pedronipalhares/br-fuel-prices-pump-by-state-extractor) | www.gov.br | Measure state-level pump price parity. A national average may conceal large regional differences in fuel choice.
 [Brazil · Fuel production](https://github.com/pedronipalhares/br-fuel-production-extractor) | www.gov.br | Compare fuel output by product and period. Use inventories and trade flows to reconcile production with apparent domestic consumption.
-[Brazil · Sugar ethanol production](https://github.com/pedronipalhares/br-sugar-ethanol-production-extractor) | app.powerbi.com, unicadata.com.br | Compare fortnightly crushing volumes with the split between sugar and ethanol. Align the dates with the Centre-South crop year.
+[Brazil · Sugar ethanol production](https://github.com/pedronipalhares/br-sugar-ethanol-production-extractor) | unicadata.com.br | Compare fortnightly crushing volumes with the split between sugar and ethanol. Align the dates with the Centre-South crop year.
 [European Union · Electric car sales](https://github.com/pedronipalhares/eu-electric-car-sales-extractor) | alternative-fuels-observatory.ec.europa.eu | Measure changes in the electric share of European registrations. A higher share can coincide with a decline in total vehicle sales.
 [India · DFPD sugar production](https://github.com/pedronipalhares/in-dfpd-sugar-production-extractor) | dfpd.gov.in | Reconstruct India’s monthly sugar production as it appeared in successive bulletins. Review coverage and acquisition flags before using a vintage.
 [India · Sugarcane yield](https://github.com/pedronipalhares/in-sugarcane-yield-extractor) | bulks-faostat.fao.org | Compare annual cane yields across growing regions. Distinguish yield changes from expansion of planted area.
@@ -144,7 +142,7 @@ Project | Provider | Research application
 
 Project | Provider | Research application
 --- | --- | ---
-[California · Avocado market](https://github.com/pedronipalhares/ca-avocado-market-extractor) | docs.google.com | Compare California avocado arrivals, shipments and prices by size and grade. Reported subtotals can overlap with origin-level observations.
+[California · Avocado market](https://github.com/pedronipalhares/ca-avocado-market-extractor) | California avocado market data | Compare California avocado arrivals, shipments and prices by size and grade. Reported subtotals can overlap with origin-level observations.
 [Global · Avocado destination trade](https://github.com/pedronipalhares/global-avocado-destination-trade-extractor) | comtradeapi.un.org | Compare avocado import growth across destinations. Avoid counting re-exports twice when estimating final consumption.
 [Global · Avocado trade](https://github.com/pedronipalhares/global-avocado-trade-extractor) | comtradeapi.un.org, ec.europa.eu | Reconcile avocado trade flows across reporting markets. Mirror statistics can differ because of shipping lags and valuation conventions.
 [Global · Avocado weather](https://github.com/pedronipalhares/global-avocado-weather-extractor) | api.open-meteo.com, power.larc.nasa.gov | Map temperature and precipitation anomalies to avocado-producing regions. Compare each origin at the appropriate stage of its harvest cycle.
@@ -153,7 +151,7 @@ Project | Provider | Research application
 [Global · Produce events](https://github.com/pedronipalhares/global-produce-events-extractor) | api.fda.gov, data.bts.gov | Build a timeline of supply disruptions and recalls. A reported event does not establish the volume of produce affected.
 [Mexico · Avocado production](https://github.com/pedronipalhares/mx-avocado-production-extractor) | nube.agricultura.gob.mx | Compare Mexican production across growing regions. Use harvested area and yields to explain changes in fruit availability.
 [Mexico · Avocado wholesale](https://github.com/pedronipalhares/mx-avocado-wholesale-extractor) | www.economia-sniim.gob.mx | Compare avocado prices across Mexican wholesale markets on equivalent pack and variety definitions.
-[Mission Produce financials](https://github.com/pedronipalhares/mission-produce-financials-extractor) | data.sec.gov, investors.missionproduce.com | Reconcile Mission Produce’s fiscal periods, segment performance and operating metrics. Separate quarterly values from cumulative disclosures.
+Fresh produce · [Catalog](catalog.csv) "produce financials" | SEC filings and earnings releases | Reconcile fiscal periods, segment performance and operating metrics. Separate quarterly values from cumulative disclosures.
 [Peru · Produce production](https://github.com/pedronipalhares/pe-produce-production-extractor) | www.gob.pe | Follow Peru’s monthly crop supply by product and location. Compare the same part of the harvest season across years.
 [US · Avocado FOB import prices](https://github.com/pedronipalhares/us-avocado-fob-import-prices-extractor) | api.census.gov, api.fas.usda.gov | Reconcile shipping-point quotations and reported import values. Keep freight, pack size and the timing of customs entry in view.
 [US · Avocado board](https://github.com/pedronipalhares/us-avocado-board-extractor) | hassavocadoboard.com | Compare avocado retail measures with prior-year periods. Use the same elapsed weeks for year-to-date comparisons.
@@ -202,7 +200,7 @@ Project | Provider | Research application
 Project | Provider | Research application
 --- | --- | ---
 [Brazil · Average wages](https://github.com/pedronipalhares/br-average-wages-extractor) | apisidra.ibge.gov.br | Compare average earnings with food inflation to assess household purchasing power. Check the wage definition before deflating.
-[Brazil · BB agro credit](https://github.com/pedronipalhares/br-bb-agro-credit-extractor) | ri.bb.com.br | Break down Banco do Brasil’s agricultural lending by use of funds. A change in the mix of borrowers can affect credit quality.
+Brazil · [Catalog](catalog.csv) "agro credit" | Bank disclosures | Break down agricultural lending by use of funds. A change in the mix of borrowers can affect credit quality.
 [Brazil · BCB macro](https://github.com/pedronipalhares/br-bcb-macro-extractor) | api.bcb.gov.br | Align Banco Central do Brasil exchange rates, interest rates and monetary series with fiscal periods. Distinguish daily observations from monthly averages.
 [Brazil · CAGED employment](https://github.com/pedronipalhares/br-caged-employment-extractor) | ftp.mtps.gov.br | Measure hiring and departures in selected industries. Net job creation and the stock of employees answer different questions.
 [Brazil · CPR](https://github.com/pedronipalhares/br-cpr-extractor) | www.gov.br | Compare the number and value of rural product notes with average ticket size. Separate new issuance from outstanding financing.
@@ -221,7 +219,7 @@ Project | Provider | Research application
 
 Project | Provider | Research application
 --- | --- | ---
-[US · Smithfield segments](https://github.com/pedronipalhares/us-smithfield-segments-extractor) | investors.smithfieldfoods.com | Compare Smithfield segment revenue and earnings across fiscal periods. Check segment definitions and intercompany eliminations.
+US pork · [Catalog](catalog.csv) "segments" | Segment disclosures | Compare revenue and earnings across fiscal periods. Check segment definitions and intercompany eliminations.
 
 ## Poultry and eggs
 
@@ -244,7 +242,7 @@ Project | Provider | Research application
 --- | --- | ---
 [Canada · Salmon production](https://github.com/pedronipalhares/ca-salmon-production-extractor) | www150.statcan.gc.ca | Track Canadian salmon output over time. Assess provincial changes separately before interpreting the national trend.
 [Chile · Salmon exports Comtrade](https://github.com/pedronipalhares/cl-salmon-exports-comtrade-extractor) | comtradeapi.un.org | Compare Chilean salmon exports by destination and product form. A shift between whole fish and fillets changes average export values.
-[Global · Salmon market](https://github.com/pedronipalhares/global-salmon-market-extractor) | mowi.com | Reconcile quarterly salmon supply and demand across markets. Use a consistent product-weight conversion when comparing origins.
+[Global · Salmon market](https://github.com/pedronipalhares/global-salmon-market-extractor) | Quarterly salmon market reports | Reconcile quarterly salmon supply and demand across markets. Use a consistent product-weight conversion when comparing origins.
 [Iceland · Salmon aquaculture](https://github.com/pedronipalhares/is-salmon-aquaculture-extractor) | px.hagstofa.is | Compare Icelandic aquaculture production with other salmon origins. Check species coverage and the weight basis before aggregation.
 [Norway · Salmon biomass Fiskeridir](https://github.com/pedronipalhares/no-salmon-biomass-fiskeridir-extractor) | register.fiskeridir.no | Use regional standing biomass to assess future Norwegian salmon supply. Compare the stock with later harvest flows.
 [Norway · Salmon costs](https://github.com/pedronipalhares/no-salmon-costs-extractor) | www.fiskeridir.no | Compare annual production cost components across Norwegian salmon farming periods. Check the weight basis before estimating margins.
