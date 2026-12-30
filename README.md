@@ -1,12 +1,22 @@
 # Equity research pipelines
 
-**149 verified Python downloads** for tracking agricultural supply, food demand, input costs and trade. Each project includes code, a setup guide, an output schema and offline tests.
+[Guilherme Palhares](https://guilhermepalhares.com/) · **149 Python projects across 11 sectors**
 
-Each project has its own public repository. Select a project below for setup instructions, source links and a reproducible example.
+I use this collection to connect market data with company results. The [three worked examples](RESEARCH.md) start with a number from a public release, reproduce it in Python and show which assumption to check next.
+
+| Research question | Evidence |
+| --- | --- |
+| [Why did two Smithfield businesses with nearly identical sales earn different margins?](RESEARCH.md#smithfield-foods) | Segment disclosures and USDA pork prices |
+| [Did Brazilian beef output rise because of more cattle or heavier carcasses?](RESEARCH.md#brazilian-beef) | IBGE slaughter and federal inspection data |
+| [How much of Mission Produce’s volume growth came from underlying demand?](RESEARCH.md#mission-produce) | Company filings and retail data |
+
+## Browse by sector
+
+Each project has its own repository with setup instructions, source links, output definitions and tests.
 
 [Download the catalog](catalog.csv) · [Climate and water](#climate-and-water) · [Consumer demand](#consumer-demand) · [Crops and inputs](#crops-and-inputs) · [Energy and biofuels](#energy-and-biofuels) · [Fresh produce](#fresh-produce) · [Livestock and meat](#livestock-and-meat) · [Macro and credit](#macro-and-credit) · [Market indicators](#market-indicators) · [Poultry and eggs](#poultry-and-eggs) · [Seafood](#seafood) · [Trade and logistics](#trade-and-logistics)
 
-## Start with a research question
+## Explore individual datasets
 
 - [How do slaughter volume and carcass weight drive Brazilian meat output?](https://github.com/pedronipalhares/br-slaughter-ibge-extractor)
 - [How are Norwegian salmon prices moving relative to volume?](https://github.com/pedronipalhares/no-salmon-export-weekly-extractor)
