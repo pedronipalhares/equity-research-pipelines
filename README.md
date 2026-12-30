@@ -1,20 +1,24 @@
 # Equity research pipelines
 
-[Guilherme Palhares](https://guilhermepalhares.com/) · **149 Python projects across 11 sectors**
+[Guilherme Palhares](https://guilhermepalhares.com/) · [guilherme@guilhermepalhares.com](mailto:guilherme@guilhermepalhares.com)
 
-I use this collection to connect market data with company results. The [three worked examples](RESEARCH.md) start with a number from a public release, reproduce it in Python and show which assumption to check next.
+I built this collection to help equity analysts test the assumptions behind agribusiness, food and beverage forecasts. It indexes **149 Python projects across 11 sectors**. Each project has its own repository with source links, setup instructions, output definitions and tests.
 
-| Research question | Evidence |
-| --- | --- |
-| [Why did two Smithfield businesses with nearly identical sales earn different margins?](RESEARCH.md#smithfield-foods) | Segment disclosures and USDA pork prices |
-| [Did Brazilian beef output rise because of more cattle or heavier carcasses?](RESEARCH.md#brazilian-beef) | IBGE slaughter and federal inspection data |
-| [How much of Mission Produce’s volume growth came from underlying demand?](RESEARCH.md#mission-produce) | Company filings and retail data |
+[Browse by sector](#browse-by-sector) · [Search the catalog](#search-the-catalog) · [Run a download](#run-a-download) · [View the CSV](catalog.csv)
+
+## Research in practice
+
+When a company reports higher volumes, I ask what else could explain the increase before raising a demand forecast. These [three worked examples](RESEARCH.md) show how to test an explanation with public data. Each calculation runs in Python without packages or downloads.
+
+| Case | What the numbers show | What to check next |
+| --- | --- | --- |
+| [Mission Produce](RESEARCH.md#mission-produce) | Avocado volume rose **50.0%** year over year in fiscal Q4 2026. Mission attributed much of the increase to the Calavo acquisition. | Compare the combined businesses in both periods before estimating organic growth. |
+| [Brazilian beef](RESEARCH.md#brazilian-beef) | Preliminary Q4 2025 output rose **15.0%** year over year. Processors slaughtered **13.1%** more cattle and average carcass weight rose **1.7%**. | Compare slaughter growth in the states where the processor operates with the national figure. |
+| [Smithfield Foods](RESEARCH.md#smithfield-foods) | On nearly identical sales in Q2 2025, Packaged Meats earned a **14.5%** operating margin and Fresh Pork earned **1.7%**. | Compare Fresh Pork margins with the spread between pork and hog prices over the same fiscal quarters. |
 
 ## Browse by sector
 
-Each project has its own repository with setup instructions, source links, output definitions and tests.
-
-[Download the catalog](catalog.csv) · [Climate and water](#climate-and-water) · [Consumer demand](#consumer-demand) · [Crops and inputs](#crops-and-inputs) · [Energy and biofuels](#energy-and-biofuels) · [Fresh produce](#fresh-produce) · [Livestock and meat](#livestock-and-meat) · [Macro and credit](#macro-and-credit) · [Market indicators](#market-indicators) · [Poultry and eggs](#poultry-and-eggs) · [Seafood](#seafood) · [Trade and logistics](#trade-and-logistics)
+[Climate and water](#climate-and-water) · [Consumer demand](#consumer-demand) · [Crops and inputs](#crops-and-inputs) · [Energy and biofuels](#energy-and-biofuels) · [Fresh produce](#fresh-produce) · [Livestock and meat](#livestock-and-meat) · [Macro and credit](#macro-and-credit) · [Market indicators](#market-indicators) · [Poultry and eggs](#poultry-and-eggs) · [Seafood](#seafood) · [Trade and logistics](#trade-and-logistics)
 
 ## Explore individual datasets
 
@@ -42,16 +46,18 @@ ls datasets
 
 ## Search the catalog
 
-The catalog requires only the Python standard library. Search by commodity, geography, sector or provider. Each result includes a research application and a link to the project. The CSV also records the exact GitHub commit checked.
+Run these commands in a fresh terminal. The search uses only the Python standard library. It matches all search terms anywhere in a record, regardless of case. The final command finds the IBGE project used in the [Brazilian beef example](RESEARCH.md#brazilian-beef).
 
 ```sh
 git clone https://github.com/pedronipalhares/equity-research-pipelines.git
 cd equity-research-pipelines
-python3.11 -m unittest -v
-python3.11 catalog.py --sectors
-python3.11 catalog.py brazil corn
-python3.11 catalog.py --sector livestock slaughter
+python3 -m unittest -v
+python3 catalog.py --sectors
+python3 catalog.py brazil corn
+python3 catalog.py --sector livestock "IBGE livestock slaughter"
 ```
+
+Each result includes a research application and a repository link. To reproduce a checked version, follow the `verified_commit` link in [catalog.csv](catalog.csv).
 
 ## Verification
 
